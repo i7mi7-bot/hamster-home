@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6ee" />
+    <meta name="description" content="i7mi7 的小小仓鼠之家。用手势温柔互动，让喜欢的音乐变成一场小小吉他演出。" />
+    <title>i7mi7 · 小小仓鼠之家</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="module" crossorigin src="./assets/index-BaT0h3le.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-u2tw1Za7.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="小小仓鼠之家首页"><span class="brand-mark" data-icon="paw"></span><span>i7mi7<span class="brand-suffix">’s home</span><small>A LITTLE PLACE TO BE HAPPY</small></span></a>
+        <nav aria-label="主要功能"><button class="nav-link active" id="home-tab"><span data-icon="home"></span>饲养日常<span class="nav-dot"></span></button><button class="nav-link" id="music-tab"><span data-icon="music"></span>音乐时光</button></nav>
+        <div class="header-actions"><span class="live-label"><i></i>慢慢来，就很好</span><button class="icon-button" id="help" aria-label="打开互动指南" title="互动指南"><span data-icon="help"></span></button></div>
+      </header>
+
+      <main>
+        <section class="intro"><div><p class="eyebrow">A TINY FRIEND. A LITTLE EVERYDAY JOY.</p><h1>小爪子，<span>大日常。</span><span class="title-spark">✳</span></h1><p class="intro-copy">摸摸脑袋，分享一首歌。和 i7mi7 一起，把时间过得软乎乎。</p></div><div class="date-note"><span data-icon="sun"></span><div><span id="local-date">TODAY IS A GOOD DAY</span><small>小小世界，正在好好生活</small></div></div></section>
+
+        <div class="habitat-layout">
+          <section class="habitat-panel" aria-label="可交互三维仓鼠小屋">
+            <div class="scene-top"><span class="location-pill"><span data-icon="home"></span>我的小小世界 <span class="divider">/</span><span id="day-label">午后时光</span></span><span class="scene-status"><i></i><span id="behavior-label">正在准备小屋</span></span></div>
+            <div id="stage" tabindex="0" role="application" aria-label="三维仓鼠小屋。轻轻移动鼠标抚摸仓鼠，快速划过让它弹跳，按住便便拖到垃圾桶清理。也可用下方按钮互动。">
+              <canvas id="world"></canvas>
+              <div id="loading"><span class="loading-paw" data-icon="paw"></span><b>正在铺好小窝…</b><small>i7mi7 马上就来</small></div>
+              <div id="scene-error" hidden><strong>小屋暂时没能打开</strong><p>需要支持 WebGL 2 的浏览器。请开启浏览器硬件加速后重试。</p><button class="primary-button" onclick="location.reload()">重新打开</button></div>
+              <div id="pet-bubble" class="pet-bubble" hidden></div>
+              <div id="hand-cursor" class="hand-cursor" hidden><span data-icon="hand"></span><small>抚摸</small></div>
+              <div class="world-tag" id="bin-tag">放到这里 <span data-icon="arrow-down"></span></div>
+              <div class="world-tag" id="pet-tag">i7mi7 <span>♡</span></div>
+              <div id="floating-effects" aria-hidden="true"></div>
+            </div>
+            <div class="view-tools"><button class="icon-button" id="day-toggle" aria-label="切换夜间场景" title="日间 / 夜间"><span data-icon="moon"></span></button><span></span><button class="icon-button" id="zoom-in" aria-label="放大场景" title="放大"><span data-icon="plus"></span></button><button class="icon-button" id="zoom-out" aria-label="缩小场景" title="缩小"><span data-icon="minus"></span></button><button class="icon-button" id="reset-view" aria-label="恢复初始视角" title="恢复视角"><span data-icon="rotate"></span></button><button class="icon-button" id="capture" aria-label="保存小屋照片" title="拍张照片"><span data-icon="camera"></span></button></div>
+            <div class="stage-hint"><span data-icon="mouse"></span><span id="input-hint">轻轻滑过，摸摸它 · 按住便便，拖进垃圾桶</span></div>
+            <div class="scene-footer"><span class="little-note">a little home, a lot of love <span>♡</span></span><div class="care-actions"><button id="pet-button" title="摸摸仓鼠"><span data-icon="hand"></span><span>摸摸</span></button><button id="feed-button"><span data-icon="leaf"></span><span>添粮</span></button><button id="water-button"><span data-icon="drop"></span><span>添水</span></button><button id="clean-button"><span data-icon="sparkles"></span><span>打扫</span><i id="poop-count">2</i></button></div></div>
+          </section>
+
+          <aside class="sidebar">
+            <section class="pet-card"><div class="card-heading"><span class="eyebrow">YOUR LITTLE COMPANION</span><span class="tiny-flower">✳</span></div><div class="pet-identity"><div class="avatar"><img id="pet-portrait" alt="作品集里的低多边形仓鼠 i7mi7" hidden/><span id="avatar-placeholder" data-icon="paw"></span></div><div><h2>i7mi7 <span>♂</span></h2><p id="pet-mood-text">一只很会享受生活的小仓鼠</p><span class="mood-badge" id="mood-badge">( •̀ ω •́ ) 今天很开心</span></div></div><div class="stats"><div class="stat-row"><span><span data-icon="heart"></span>好心情</span><div class="meter"><i id="mood-meter"></i></div><b id="mood-value">86</b></div><div class="stat-row"><span><span data-icon="leaf"></span>饱肚肚</span><div class="meter food"><i id="food-meter"></i></div><b id="food-value">78</b></div><div class="stat-row"><span><span data-icon="sparkles"></span>干净净</span><div class="meter clean"><i id="clean-meter"></i></div><b id="clean-value">84</b></div></div><div class="bond-line"><span data-icon="heart"></span><span>亲密度 <b id="bond-value">12</b></span><small>从每一次陪伴开始</small></div></section>
+
+            <section class="gesture-card"><div class="card-heading"><h3><span data-icon="hand"></span>隔空，抱抱它</h3><span class="beta-tag">HAND PLAY</span></div><div class="camera-preview" id="camera-preview"><video id="webcam" autoplay muted playsinline hidden></video><canvas id="hand-overlay" hidden></canvas><div id="camera-placeholder"><span class="hand-orbit"><span data-icon="hand"></span><i>✦</i></span><p>把手伸进它的小世界</p><small>抚摸 · 轻弹 · 捏合清理</small></div><span class="tracking-badge" id="tracking-badge" hidden>正在寻找手掌…</span></div><button class="primary-button" id="camera-button"><span data-icon="camera"></span><span>开启摄像头互动</span><span data-icon="arrow-up-right"></span></button><p class="privacy-note" id="camera-message"><span data-icon="lock"></span>画面仅在你的设备上处理</p></section>
+
+            <section class="diary-card"><div class="card-heading"><h3>小屋手记</h3><span data-icon="book"></span></div><ol id="diary"><li><i></i><span>新的陪伴，从一个招呼开始。</span><time>刚刚</time></li></ol></section>
+          </aside>
+        </div>
+
+        <section class="music-panel" id="music-panel" aria-label="音乐播放器"><div class="record-art"><div class="vinyl"><i></i></div><span>little<br>concert.</span><small>VOL. 01</small></div><div class="track-info"><p class="eyebrow">THE LITTLE MUSIC CORNER <span data-icon="music"></span></p><h3 id="track-name">午后的小小演奏会</h3><p id="track-subtitle">播放一首歌，让它为你弹吉他</p></div><div class="player-main"><div class="player-top"><button class="icon-button" id="restart-track" aria-label="从头播放" title="从头播放"><span data-icon="skip"></span></button><button class="play-button" id="play-button" aria-label="播放音乐"><span data-icon="play"></span></button><span id="time-current">0:00</span><input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="播放进度"/><span id="time-duration">0:32</span></div><div class="waveform" id="waveform" aria-label="音乐能量可视化"></div></div><div class="music-actions"><label class="upload-button" for="music-file"><span data-icon="upload"></span>放一首我的歌<input id="music-file" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac"/></label><div class="volume-row"><button class="icon-button" id="mute-button" aria-label="静音"><span data-icon="volume"></span></button><input id="volume" type="range" min="0" max="100" value="55" aria-label="音乐音量"/><span id="volume-value">55%</span></div></div></section>
+      </main>
+      <footer class="site-footer"><span>MADE FOR THE LITTLE MOMENTS.</span><span>你的音乐，它的小舞台。<span class="footer-flower">✳</span><button id="guide-footer">互动小指南 <span data-icon="arrow-up-right"></span></button></span></footer>
+    </div>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <dialog id="guide"><button class="icon-button modal-close" aria-label="关闭指南"><span data-icon="close"></span></button><p class="eyebrow">A LITTLE GUIDE TO YOUR LITTLE FRIEND</p><h2>和它熟悉起来。</h2><p>鼠标、触屏，或真实的手，选你喜欢的方式。</p><div class="guide-grid"><article><span data-icon="hand"></span><h3>轻轻摸摸</h3><p>在仓鼠身上缓慢来回移动。它会眯起眼睛，开心地摇晃。</p></article><article><span data-icon="sparkles"></span><h3>嗖，弹起来</h3><p>快速划过仓鼠，它会沿着手的方向弹跳。落地后会继续活动。</p></article><article><span data-icon="pinch"></span><h3>顺手清理</h3><p>拇指与食指捏合抓起便便，移到右前方垃圾桶，松开即可。鼠标按住拖动也可以。</p></article><article><span data-icon="music"></span><h3>小小演唱会</h3><p>点击播放试听曲，或选择本地音乐。节奏会带动吉他、仓鼠和小屋。</p></article></div><p class="guide-footnote">摄像头模式请让整只手进入画面。手部光标与镜像预览对应；识别丢失时，物品会安全放回地面。手机上也可使用底部照料按钮。</p><button class="primary-button modal-close">知道啦，去陪它</button></dialog>
+  </body>
+</html>
